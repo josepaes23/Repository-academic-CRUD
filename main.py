@@ -1,6 +1,127 @@
 import string
 import secrets
 
+
+def gerarSenha(senhaTitulo, quantidadeCaractere):
+    print("""
+    1. Somente números
+    2. Somente letras
+    3. Somente símbolos
+    4. Números e letras
+    5. números e símbolos
+    6. Letras e símbolos
+    7. Números, letras e símbolos
+    """)
+
+    opcaoSenha = input("Digite a opção desejada: ").strip()
+
+    match opcaoSenha:
+        case "1":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaNumero) for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case "2":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaAlfabeto) for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case "3":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaSimbolo) for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case "4":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaNumero + senhaAlfabeto)
+                for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case "5":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaNumero + senhaSimbolo)
+                for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case "6":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaSimbolo + senhaAlfabeto)
+                for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case "7":
+            cofreSenha[senhaTitulo] = "".join(
+                secrets.choice(senhaNumero + senhaAlfabeto + senhaSimbolo)
+                for i in range(int(quantidadeCaractere))
+            )
+            return "Senha gerada com sucesso!"
+
+        case default:
+            return "ERRO! Opcao incorreta."
+
+
+def criarSenha():
+    senhaTitulo = input("Digite o titulo da senha: ").strip()
+
+    if senhaTitulo == "":
+        return "ERRO. O titulo nao pode ser vazio."
+
+    if senhaTitulo in cofreSenha:
+        return "Erro. Essa senha existe."
+
+    quantidadeCaractere = input("Digite a quantidade de caracteres da senha: ").strip()
+
+    if quantidadeCaractere.isdigit() == False or int(quantidadeCaractere) == 0:
+        return (
+            "ERRO: a quantidade de caracteres precisa ser um numero inteiro positivo."
+        )
+    return gerarSenha(senhaTitulo, quantidadeCaractere)
+
+
+def verSenha():
+    if cofreSenha != {}:
+        print("Senhas criadas: \n")
+        print(cofreSenha)
+        print("\n\n")
+    else:
+        print("\nNenhuma senha criada!\n")
+
+
+def modificarSenha():
+    senhaTitulo = input("Digite o titulo da senha que voce quer modificar: ").strip()
+
+    if senhaTitulo == "":
+        return "ERRO. O titulo nao pode ser vazio."
+
+    if senhaTitulo not in cofreSenha:
+        return "Erro. Essa senha não existe."
+
+    quantidadeCaractere = input("Digite a quantidade de caracteres da senha: ").strip()
+
+    if quantidadeCaractere.isdigit() == False or int(quantidadeCaractere) == 0:
+        return (
+            "ERRO: a quantidade de caracteres precisa ser um numero inteiro positivo."
+        )
+
+    return gerarSenha(senhaTitulo, quantidadeCaractere)
+
+
+def deletarSenha():
+    senhaTitulo = input("Digite o titulo da senha que voce quer deletar: ").strip()
+
+    if senhaTitulo not in cofreSenha:
+        return "Essa senha nao existe!"
+
+    cofreSenha.pop(senhaTitulo)
+    return "Senha excluida com sucesso!"
+
+
 opcao = "0"
 cofreSenha = dict()
 senhaAlfabeto = string.ascii_letters
@@ -16,147 +137,34 @@ while opcao != "5":
 4. Deletar senha
 5. Sair
     """)
-    opcao = input("Escolha a opção: ")
+    opcao = input("Escolha a opção: ").strip()
 
-    if opcao == "1":
-        senhaTitulo = input("Digite o titulo da senha: ")
-        
-        if senhaTitulo.strip() in cofreSenha:
-            print("Erro. Essa senha existe.\n")
-            continue
-        
-        quantidadeCaractere = input("Digite a quantidade de caracteres da senha: ")
-
-        if quantidadeCaractere.isdigit() == False:
-            print("ERRO: a quantidade de caracteres precisa ser um numero inteiro positivo.\n")
-            continue
-        
-        print("""
-        1. Somente números
-        2. Somente letras
-        3. Somente símbolos
-        4. Números e letras
-        5. números e símbolos
-        6. Letras e símbolos
-        7. Números, letras e símbolos
-        """)
-        opcaoSenha = input("Digite a opção desejada: ")
-        match opcaoSenha:
-            case "1":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero) for i in range(int(int(quantidadeCaractere))))
-                print("Senha criada com sucesso!\n")
-                continue
-            case "2":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaAlfabeto) for i in range(int(quantidadeCaractere)))
-                print("Senha criada com sucesso!\n")
-                continue
-            case "3":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaSimbolo) for i in range(int(quantidadeCaractere)))
-                print("Senha criada com sucesso!\n")                
-                continue
-            case "4":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero + senhaAlfabeto) for i in range(int(quantidadeCaractere)))
-                print("Senha criada com sucesso!\n")                
-                continue   
-            case "5":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero + senhaSimbolo) for i in range(int(quantidadeCaractere)))
-                print("Senha criada com sucesso!\n")                
-                continue
-            case "6":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaSimbolo + senhaAlfabeto) for i in range(int(quantidadeCaractere)))
-                print("Senha criada com sucesso!\n")
-                continue
-            case "7":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero  + senhaAlfabeto + senhaSimbolo) for i in range(int(quantidadeCaractere)))
-                print("Senha criada com sucesso!\n")
-                continue
-            case default:
-                print("ERRO! Opção incorreta.\n")
-
-    elif opcao == "2":
-
-        if cofreSenha != {}:
-            print("Senhas criadas: \n")
-            print(cofreSenha)
-            print("\n\n")
-        else:
-            print("\nNenhuma senha criada!\n")
-
-        
-
-    elif opcao == "3":
-        senhaTitulo = input("Digite o titulo da senha que voce quer modificar: ")
-
-        if senhaTitulo.strip() not in cofreSenha:
-            print("Erro. Essa senha não existe.\n")
+    match opcao:
+        case "1":
+            print(criarSenha())
+            print("\n")
             continue
 
-        quantidadeCaractere = input("Digite a quantidade de caracteres da senha: ")
-
-        if quantidadeCaractere.isdigit() == False:
-            print("ERRO: a quantidade de caracteres precisa ser um numero inteiro positivo.\n")
+        case "2":
+            verSenha()
             continue
 
-        print("""
-        1. Somente números
-        2. Somente letras
-        3. Somente símbolos
-        4. Números e letras
-        5. números e símbolos
-        6. Letras e símbolos
-        7. Números, letras e símbolos
-        """)
-        opcaoSenha = input("Digite a opção desejada: ")
-        match opcaoSenha:
-            case "1":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero) for i in range(int(int(quantidadeCaractere))))
-                print("Senha modificada com sucesso!\n")
-                continue
-            case "2":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaAlfabeto) for i in range(int(quantidadeCaractere)))
-                print("Senha modificada com sucesso!\n")
-                continue
-            case "3":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaSimbolo) for i in range(int(quantidadeCaractere)))
-                print("Senha modificada com sucesso!\n")                
-                continue
-            case "4":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero + senhaAlfabeto) for i in range(int(quantidadeCaractere)))
-                print("Senha modificada com sucesso!\n")                
-                continue   
-            case "5":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero + senhaSimbolo) for i in range(int(quantidadeCaractere)))
-                print("Senha modificada com sucesso!\n")                
-                continue
-            case "6":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaSimbolo + senhaAlfabeto) for i in range(int(quantidadeCaractere)))
-                print("Senha modificada com sucesso!\n")
-                continue
-            case "7":
-                cofreSenha[senhaTitulo.strip()] = ''.join(secrets.choice(senhaNumero  + senhaAlfabeto + senhaSimbolo) for i in range(int(quantidadeCaractere)))
-                print("Senha modificada com sucesso!\n")
-                continue
-            case default:
-                print("ERRO! Opção incorreta.\n")
-
-    elif opcao == "4":
-        senhaTitulo = input("Digite o titulo da senha que voce quer deletar: ")
-
-        if senhaTitulo.strip() not in cofreSenha:
-            print("Essa senha nao existe!\n")
+        case "3":
+            print(modificarSenha())
+            print("\n")
             continue
 
-        cofreSenha.pop(senhaTitulo.strip())
-        print("\nSenha excluida com sucesso!\n")
+        case "4":
+            print(deletarSenha())
+            print("\n")
+            continue
 
-    elif opcao == "5":
-        print("Saindo...")
+        case "5":
+            print("Saindo...")
+            print("\n")
+            continue
 
-    else:
-        print("ERRO: Tente novamente!\n")
-
-        
-
-
-
-
+        case default:
+            print("ERRO: Tente novamente!\n")
+            print("\n")
+            continue

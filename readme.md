@@ -36,20 +36,20 @@ Como o app tomará decisões de fluxo?
 
 --> Criar senha?
 
-    - Estrutura de decisão if/else, usada para criar a senha com base nas preferências de usuário em relação a quantidade de caracteres e inserção de letras e/ou números, baseada na resposta 'S' ou 'N'
+    - Estrutura de decisão match case, usada para criar a senha com base nas preferências de usuário em relação a quantidade de caracteres e inserção de letras e/ou números, baseada na resposta 'S' ou 'N'
 
 --> Ver senhas criadas:
 
-    - Estrutura de decisão if/else, usada para olhar o dicionário cofreSenha, e se não tiver valor no dicionário, imprimir "Nenhuma senha criada!"
+    - Estrutura de decisão match/case, usada para olhar o dicionário cofreSenha, e se não tiver valor no dicionário, imprimir "Nenhuma senha criada!"
 
 --> Modificar senhas:
 
-    - Estrutura de decisão if/else, usada para seguir o fluxo de atualização do dicionário cofreSenha, de acordo com as preferências do usuário em relação a quantidade de caracteres e inserção de letras e/ou números, baseada na resposta 'S' ou 'N'
+    - Estrutura de decisão match/case, usada para seguir o fluxo de atualização do dicionário cofreSenha, de acordo com as preferências do usuário em relação a quantidade de caracteres e inserção de letras e/ou números, baseada na resposta 'S' ou 'N'
     - Se não houver o título correspondente a senha no dicionário, o programa imprime "Erro. Essa senha não existe."
 
 --> Deletar senhas:
 
-    - Estrutura de decisão if/else  usada para seguir o fluxo de deletar o título e senha correspondente, usando o pop() para deletar a chave do dicionário
+    - Estrutura de decisão match/case  usada para seguir o fluxo de deletar o título e senha correspondente, usando o pop() para deletar a chave do dicionário
 
 
 Bibliotecas:
@@ -63,3 +63,7 @@ Bibliotecas:
     - Usada para criar senhas de forma mais segura
     - comando: secrets.choice(preferências definidas pelo usuário)
     - Método .join() foi usado para juntar os caracteres criados para a senha em uma estrutura de repetição for, que vai de 0 até a quantidade de caracteres - 1
+
+
+--> Modularização:
+    - Funções gerarSenha(), criarSenha(), modificarSenha(), verSenha() e deletarSenha() para diminuir a quantidade de código do programa.
