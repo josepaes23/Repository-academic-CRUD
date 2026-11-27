@@ -66,4 +66,4 @@ Bibliotecas:
 
 
 --> Modularização:
-    - Funções gerarSenha(), criarSenha(), modificarSenha(), verSenha() e deletarSenha() para diminuir a quantidade de código do programa.
+    - Funções gerarSenha(), criarSenha(), modificarSenha(), verSenha() e deletarSenha() para otimizar o programa.
