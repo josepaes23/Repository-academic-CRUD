@@ -23,14 +23,14 @@
 
 | Campo | Preencha |
 |---|---|
-| **Nome do estudante** | _escreva aqui_ |
-| **Curso / Módulo** | _ex.: ADS · 2º período_ |
+| **Nome do estudante** |José Guilherme Paes Rodrigues|
+| **Curso / Módulo** | ADS · 2º período |
 | **Unidade curricular** | Algoritmos e Programação — UnDB 2026.2 |
 | **Professor** | Rondineli Seba Salomão |
-| **App-base do meu CRUD** | _ex.: um app de delivery, um app de músicas…_ |
-| **Link do meu repositório** | _https://github.com/…_ |
-| **Dupla de revisão (Campo 05)** | _nome do colega cujo CRUD vou revisar / que revisa o meu_ |
-| **Função neste ciclo** | _Autor do meu CRUD · Revisor do CRUD de um colega_ |
+| **App-base do meu CRUD** |Gerador e cofre de senhas |
+| **Link do meu repositório** | _[https://github.com/…](https://github.com/josepaes23/Repository-academic-CRUD/)_ |
+| **Dupla de revisão (Campo 05)** |Davi Gael Lopes |
+| **Função neste ciclo** | Escrevi o código e Gael disse que tava bom |
 
 ---
 
@@ -124,7 +124,7 @@ Atualize a cada commit (troque ⬜ por ✅).
 
 ## ❓ A questão-problema da AFP
 
-**Título:** *O sistema em produção: diagnosticando as falhas do CRUD que você mesmo construiu.*
+**Título:** Programa de gerar senhas e ao mesmo tempo um cofre de senhas com operações CRUD
 
 > **Enunciado completo (Apêndice A):** _professor(a): cole aqui o enunciado e os anexos liberados conforme o cronograma._
 
@@ -138,13 +138,13 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 
 ```markdown
 ### Registro do Ciclo NN — DD/MM
-1. **Desafio do ciclo (em 1 frase):**
-2. **O que implementei (commits / arquivos / links):**
-3. **Objeto(s) de conhecimento mobilizado(s) (vocabulário técnico):**
-4. **Desvio ou erro encontrado + causa técnica:**
-5. **Decisão de ajuste + fonte (livro, doc, vídeo, colega, IA):**
-6. **Feedback recebido (professor/colega) e o que mudei por causa dele:**
-7. **Próximo passo:**
+1. **Desafio do ciclo (em 1 frase):** guardar as senhas sem usar estrutura de dados
+2. **O que implementei (commits / arquivos / links):** 1 senha e 1 titulo que é modificado assim que gero uma senha ou modifico
+3. **Objeto(s) de conhecimento mobilizado(s) (vocabulário técnico):** Utilizei variaveis senha e senhaTitulo, estrutura condicional if/else e match/case para determinar o fluxo do programa e utilizei estrutura de repetição while
+4. **Desvio ou erro encontrado + causa técnica: fugi do escopo na primeira versão, utilizando dicionários
+5. **Decisão de ajuste + fonte (livro, doc, vídeo, colega, IA):**Aulas do professor
+6. **Feedback recebido (professor/colega) e o que mudei por causa dele:**Não recebi feedback
+7. **Próximo passo:**Fazer a refatoração, utilizando estrutura de dados
 ```
 
 **Como preencher bem:** escreva como se explicasse a um colega que não esteve na aula. O item 3 e o item 5 são os mais importantes: eles ligam o que você fez ao **conteúdo** e à **fonte**.
@@ -251,13 +251,13 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 | Aulas de Lógica de Programação e Algoritmos | aproximadamente 80hrs de aula | Entender reconhecimento de padrões e abstrações, além de compreender a sintaxe de python |
 
 #### Registro do Ciclo 02 — 19/08
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** criar senhas e guardar em uma estrutura de dados
+2. **O que implementei (commits / arquivos / links):** Dicionarios, match/case e tratamento de erros
+3. **Objeto(s) de conhecimento mobilizado(s):** dicionario
+4. **Desvio ou erro encontrado + causa técnica:** Programa quebra se colocar opcao e opcaoSenha como int
+5. **Decisão de ajuste + fonte:** mudar as variaveis opcao e opcaoSenha para string
+6. **Feedback recebido e o que mudei:** Nao recebi feedback do professor
+7. **Próximo passo:** modularizar o programa
 
 ## 🟢 CICLO 03 — 26/08 — Operadores, fluxogramas e paradigmas
 
@@ -270,13 +270,13 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 03 — 26/08
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** criar funcoes e procedimentos para otimizar o programa
+2. **O que implementei (commits / arquivos / links):** funcoes: gerarSenha(), criarSenha(), modificarSenha(), verSenha() e  deletarSenha()
+3. **Objeto(s) de conhecimento mobilizado(s):** como mostrar o retorno da funcao
+4. **Desvio ou erro encontrado + causa técnica:** usar o return e nao usar o print para mostrar o retorno
+5. **Decisão de ajuste + fonte:** fiz print(criarSenha),  print(modificarSenha),  print(deletarSenha) para mostrar o retorno e o verSenha() fiz como procedimento, isto e, uma funcao void
+6. **Feedback recebido e o que mudei:** recebi feedBack do gemini para criar uma funcao gerarSenha() para colocar dentro do criarSenha() e modificarSenha() para nao repetir o mesmo codigo
+7. **Próximo passo:** mudar o fluxo principal do while de if/else para match/case
 
 ## 🟢 CICLO 04 — 02/09 — Estruturas condicionais: `if`, `elif`, `else`
 
@@ -291,13 +291,13 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 </details>
 
 #### Registro do Ciclo 04 — 02/09
-1. **Desafio do ciclo (em 1 frase):** _…_
-2. **O que implementei (commits / arquivos / links):** _…_
-3. **Objeto(s) de conhecimento mobilizado(s):** _…_
-4. **Desvio ou erro encontrado + causa técnica:** _…_
-5. **Decisão de ajuste + fonte:** _…_
-6. **Feedback recebido e o que mudei:** _…_
-7. **Próximo passo:** _…_
+1. **Desafio do ciclo (em 1 frase):** colocar novas condicoes para criacao de titulo e quantidade de caractere, alem de mudar o fluxo principal para match/case
+2. **O que implementei (commits / arquivos / links):** uso do metodo strip() e isdigit()
+3. **Objeto(s) de conhecimento mobilizado(s):** metodos prontos
+4. **Desvio ou erro encontrado + causa técnica:** considerar que o usuario poderia escrever 0 caracteres e titulo vazio
+5. **Decisão de ajuste + fonte:** escrever condicao de quantidadeCaractere.isdigit() or int(quantidadeCaractere) == 0; if senhaTitulo == ""
+6. **Feedback recebido e o que mudei:** recebi esse feedback de caractere e titulo do gemini
+7. **Próximo passo:** terminar de escrever o logbook
 
 ---
 
@@ -345,8 +345,8 @@ Cada ciclo tem sua própria seção abaixo, já com o modelo. Se precisar de esp
 
 | | |
 |---|---|
-| **Nome do estudante** | _…_ |
-| **Data de realização** | _…_ |
+| **Nome do estudante** |Jose Guilherme Paes Rodrigues |
+| **Data de realização** |27/11/2026 |
 | **Unidade curricular** | Algoritmos e Programação |
 | **Professor(a)** | Rondineli Seba Salomão |
 
